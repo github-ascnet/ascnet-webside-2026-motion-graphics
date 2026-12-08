@@ -85,7 +85,7 @@
           "description": "Beratung, Integration und Betrieb moderner Kommunikationslösungen mit Microsoft Exchange (On-Prem und Hybrid) und Microsoft Teams.",
           "provider": { "@id": "https://ascnet.ch/#organization" },
           "areaServed": "CH",
-          "url": "https://ascnet.ch/#leistungen"
+          "url": "https://ascnet.ch/exchange-migration"
         },
         {
           "@type": "Service",
@@ -94,7 +94,7 @@
           "description": "Zentrale Verwaltung von Identitäten und Zugängen mit Active Directory, Entra ID, ADFS, MFA und SSO.",
           "provider": { "@id": "https://ascnet.ch/#organization" },
           "areaServed": "CH",
-          "url": "https://ascnet.ch/#leistungen"
+          "url": "https://ascnet.ch/entra-id"
         },
         {
           "@type": "Service",
@@ -119,7 +119,7 @@
     </script>
 
     <!-- Intro vor dem ersten Paint entscheiden: einmal pro Session, nie bei
-         reduzierter Bewegung. Das kritische Intro-CSS steht inline, weil
+         reduzierter Bewegung, nicht bei Direktlinks auf ein Kapitel (/#kontakt). Das kritische Intro-CSS steht inline, weil
          main.css erst per JS (style-loader) eingefügt wird. -->
     <script>
         (function () {
@@ -128,8 +128,9 @@
             var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             // ?intro in der Adresse spielt das Intro immer ab
             var forceIntro = /[?&]intro(=|&|$)/.test(location.search);
+            var deepLink = location.hash.length > 1;
             try {
-                if (!forceIntro && (sessionStorage.getItem("ascnet-fs-intro-seen") || reduced)) {
+                if (!forceIntro && (deepLink || reduced || sessionStorage.getItem("ascnet-fs-intro-seen"))) {
                     d.classList.add("skip-intro");
                 }
             } catch (e) {}
@@ -317,13 +318,19 @@
                         <div class="service-top"><span>[ 001/004 ]</span><i aria-hidden="true">↗</i></div>
                         <h3>Collaboration-Management</h3>
                         <p>Wir kombinieren Beratung, Integration und Betrieb, um Unternehmen jeder Grösse moderne Kommunikationslösungen mit Microsoft Exchange (On-Prem und Hybrid) und Microsoft Teams bereitzustellen – sicher, flexibel und zukunftsfähig.</p>
-                        <button class="skill-btn link-line" data-area="messaging">( Details )</button>
+                        <div class="mt-auto flex flex-col items-start gap-1">
+                            <a href="/exchange-migration" class="link-line">( Exchange-Migration )</a>
+                            <button class="skill-btn link-line" data-area="messaging">( Details )</button>
+                        </div>
                     </article>
                     <article class="frame service-card tilt-card" data-reveal style="--reveal-delay:0.08s">
                         <div class="service-top"><span>[ 002/004 ]</span><i aria-hidden="true">↗</i></div>
                         <h3>Identity-Management</h3>
                         <p>Wir unterstützen Unternehmen dabei, Identitäten zentral zu verwalten und Zugänge zuverlässig zu steuern – mit Active Directory, Entra ID, ADFS, MFA und SSO sowie leistungsfähigen IAM-Lösungen, die mit Ihren Anforderungen wachsen.</p>
-                        <button class="skill-btn link-line" data-area="iam">( Details )</button>
+                        <div class="mt-auto flex flex-col items-start gap-1">
+                            <a href="/entra-id" class="link-line">( Entra ID )</a>
+                            <button class="skill-btn link-line" data-area="iam">( Details )</button>
+                        </div>
                     </article>
                     <article class="frame service-card tilt-card" data-reveal style="--reveal-delay:0.16s">
                         <div class="service-top"><span>[ 003/004 ]</span><i aria-hidden="true">↗</i></div>

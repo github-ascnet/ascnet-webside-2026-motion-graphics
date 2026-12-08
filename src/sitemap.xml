@@ -4,7 +4,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ascnet.ch/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://ascnet.ch/exchange-migration</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://ascnet.ch/entra-id</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://ascnet.ch/impressum</loc>

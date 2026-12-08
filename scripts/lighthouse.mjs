@@ -1,4 +1,4 @@
-// Lighthouse-Messung der drei Seiten (Mobile-Profil, Standard-Drosselung).
+// Lighthouse-Messung aller Inhaltsseiten (Mobile-Profil, Standard-Drosselung).
 //
 //   Terminal 1:  npm run build && npm run dev:api
 //   Terminal 2:  npm run lighthouse
@@ -19,7 +19,7 @@ const CHROME = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Ap
 const dir = mkdtempSync(join(tmpdir(), "ascnet-lh-"));
 let failed = false;
 
-for (const path of ["/", "/impressum", "/datenschutz", "/agb"]) {
+for (const path of ["/", "/exchange-migration", "/entra-id", "/impressum", "/datenschutz", "/agb"]) {
   const out = join(dir, "report.json");
   const res = spawnSync(
     "npx",

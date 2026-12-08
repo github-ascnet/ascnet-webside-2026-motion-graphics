@@ -196,7 +196,18 @@ BP-001 ─┬─ BP-002 ── BP-003 ── BP-004 ── BP-005 ─┬─ BP-0
 - **Dateien:** `src/exchange-migration.html`, `src/entra-id.html`, `src/index.html`, `src/404.html`, `src/main.css` (nur falls für den Kartenlink nötig), `src/sitemap.xml`, `webpack.config.js`, `scripts/*`, `docs/*`.
 - **Abschlusskriterien:** siehe CHG-004 §2.
 - **REQ/DEC:** REQ-027 · DEC-027 · Spezifikation: `changes/CHG-004-leistungsseiten-exchange-entra.md`
-- **Status:** geplant (freigegeben 08.12.2026)
+- **Nachweis:** `[Messung]` 08.12.2026, lokal: `npm test` 12 bestanden, 3 übersprungen; `npm run test:browser` 5 von 5; Überlauf 0 px bei 1440/800/390; Lighthouse SEO 100 auf allen sechs Seiten, Performance der Leistungsseiten 99. Startseite: Performance 70 (zuvor 92; TBT 740 ms, nicht weiter untersucht).
+- **Status:** abgeschlossen (Live-Prüfung nach dem Deployment)
+
+## BP-020 Kein Intro bei Direktlinks (CHG-004)
+- **Ziel:** Besucher von den Leistungsseiten gelangen ohne Intro zum gewählten Kapitel.
+- **Scope:** Bedingung im Inline-Skript von `src/index.html`, Browser-Test. Nicht im Scope: Ablauf und Dauer des Intros.
+- **Voraussetzungen:** BP-003, BP-019.
+- **Dateien:** `src/index.html`, `scripts/test-browser.mjs`, `docs/sdd/*`.
+- **Abschlusskriterien:** `/#kontakt` ohne Intro am richtigen Kapitel; `/` und `/?intro` mit Intro; `npm run test:browser` bestanden.
+- **Nachweis:** `[Messung]` 08.12.2026, lokal: `npm run test:browser` 6 von 6.
+- **REQ/DEC:** REQ-012 · DEC-028 · Spezifikation: `changes/CHG-004-leistungsseiten-exchange-entra.md`
+- **Status:** abgeschlossen (Live-Prüfung nach dem Deployment)
 
 ---
 

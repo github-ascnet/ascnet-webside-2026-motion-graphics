@@ -39,6 +39,7 @@ Rückwärts erfasst (SDD-Modus **INIT**), Stand 15.10.2026. Jeder Eintrag beschr
 | DEC-025 | Eigene AGB als Anbieterin, DVS-AGB nur auf Verlangen | gültig | REQ-043 |
 | DEC-026 | Kapitel „Vorgehen“ als sechstes Kapitel | gültig | REQ-011/013/020/026 |
 | DEC-027 | Eigene Leistungsseiten für Exchange und Entra ID | gültig | REQ-027 |
+| DEC-028 | Kein Intro bei Direktlinks | gültig | REQ-012 |
 
 ---
 
@@ -225,3 +226,9 @@ Rückwärts erfasst (SDD-Modus **INIT**), Stand 15.10.2026. Jeder Eintrag beschr
   2. Als Beleg für Fachbegriffe gilt auf diesen Seiten neben `src/skills.json` auch das veröffentlichte LinkedIn-Profil (Ergänzung zu DEC-016; für die Karten bleibt DEC-016 unverändert).
   3. Je Seite ein JSON-LD-Block mit einem `Service`; kein FAQ- und kein Breadcrumb-Markup (DEC-018 Punkt 6).
 - **Konsequenzen:** Der Ausschluss „zusätzliche Leistungsseiten“ in `project_plan.md` §2 entfällt für diese zwei Seiten. Aussagen mit Frist (EWS-Abschaltung April 2027) müssen nachgeführt werden.
+
+## DEC-028 Kein Intro bei Direktlinks
+- **Status:** gültig · **Datum:** 08.12.2026 · **Herkunft:** `[Auftrag]` (CHG-004)
+- **Kontext:** Wer über eine Leistungsseite auf „Kontakt aufnehmen“ klickt, sah beim ersten Besuch zuerst rund 5 s Intro.
+- **Entscheid:** Enthält die Adresse beim Laden einen Anker (`/#kontakt`, `/#preise` …), entfällt das Intro. Es gilt dadurch nicht als gesehen; `?intro` erzwingt es weiterhin. DEC-004 bleibt sonst unverändert.
+- **Konsequenzen:** Auch das Neuladen einer Adresse mit Anker zeigt kein Intro.

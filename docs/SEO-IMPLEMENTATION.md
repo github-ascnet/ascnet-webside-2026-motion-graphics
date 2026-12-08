@@ -80,6 +80,7 @@ Geprüft am 15.10.2026 an der Live-Seite (`curl`) und im Repository.
 | Seite | Title | Meta-Description |
 |---|---|---|
 | `/` | IT-Beratung Zug: Exchange, Teams, Entra ID & BI \| ASCNET (56 Zeichen) | Microsoft Exchange und Teams, Active Directory und Entra ID, .NET- und PowerShell-Entwicklung, Business Intelligence mit SQL Server und Power BI – ASCNET, Zug. (159) |
+| `/exchange-migration`, `/entra-id` | siehe `docs/sdd/changes/CHG-004-leistungsseiten-exchange-entra.md` §7 | |
 | `/impressum` | Impressum – ASCNET Solutions GmbH, Zug (38) | Impressum der ASCNET Solutions GmbH, Zug: Anschrift, Handelsregister, UID CHE-180.731.045, MWST-Nummer sowie Haftungs- und Urheberrechtshinweise. (145) |
 | `/datenschutz` | Datenschutzerklärung – ASCNET Solutions GmbH (44) | Datenschutzerklärung der ASCNET Solutions GmbH nach Schweizer DSG: Hosting, Kontaktformular, Karte, Schriften, Besucherstatistik ohne Cookies sowie Ihre Rechte. (160) |
 | `/agb` | AGB – ASCNET Solutions GmbH | Allgemeine Geschäftsbedingungen der ASCNET Solutions GmbH, Zug: Offerte, Vergütung, Abnahme, Haftung und Gerichtsstand. Für die öffentliche Hand gelten die DVS-AGB. |

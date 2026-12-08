@@ -71,9 +71,9 @@ if (turnstileSiteKey === TURNSTILE_TEST_KEY) {
   console.warn("[build] TURNSTILE_SITE_KEY nicht gesetzt – Turnstile-Test-Key wird verwendet (nur für lokale Tests).");
 }
 
-// Rechtsseiten und Fehlerseite: eigener, schlanker Einstieg ohne Animation.
+// Leistungsseiten, Rechtsseiten und Fehlerseite: eigener, schlanker Einstieg ohne Animation.
 // 404.html liefert Cloudflare Pages für unbekannte Pfade mit Status 404 aus.
-const legalPages = ["impressum", "datenschutz", "agb", "404"].map(
+const legalPages = ["exchange-migration", "entra-id", "impressum", "datenschutz", "agb", "404"].map(
   (name) =>
     new HtmlWebpackPlugin({
       template: `./src/${name}.html`,
@@ -109,6 +109,8 @@ module.exports = {
     // Clean URLs wie bei Cloudflare Pages (/impressum statt /impressum.html)
     historyApiFallback: {
       rewrites: [
+        { from: /^\/exchange-migration\/?$/, to: "/exchange-migration.html" },
+        { from: /^\/entra-id\/?$/, to: "/entra-id.html" },
         { from: /^\/impressum\/?$/, to: "/impressum.html" },
         { from: /^\/datenschutz\/?$/, to: "/datenschutz.html" },
         { from: /^\/agb\/?$/, to: "/agb.html" },

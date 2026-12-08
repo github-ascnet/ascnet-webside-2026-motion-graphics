@@ -32,13 +32,13 @@ Zielgruppe: Unternehmenskunden, Interessenten und Projektpartner im deutschsprac
 
 ## 2. Scope und Nicht-Scope
 
-**Im Scope (Ist):** eine Startseite mit sechs Kapiteln, Impressum, Datenschutzerklärung, AGB, 404-Seite, Kontaktformular mit serverseitigem Versand, Karte, SEO-Grundlagen, Besucherstatistik über Cloudflare.
+**Im Scope (Ist):** eine Startseite mit sechs Kapiteln, zwei Leistungsseiten, Impressum, Datenschutzerklärung, AGB, 404-Seite, Kontaktformular mit serverseitigem Versand, Karte, SEO-Grundlagen, Besucherstatistik über Cloudflare.
 
 **Nicht im Scope** (bewusst nicht vorhanden bzw. ausdrücklich ausgeschlossen):
 
 | Punkt | Herkunft |
 |---|---|
-| Blog, Fachartikel, zusätzliche Leistungsseiten | `[Auftrag]` (SEO-Auftrag) |
+| Blog, Fachartikel, weitere Leistungsseiten ausser Exchange und Entra ID (DEC-027) | `[Auftrag]` (SEO-Auftrag, CHG-004) |
 | Google Analytics, Tracking-Events für Kalkulator und Formular, Tracking-Cookies | `[Auftrag]` |
 | Mehrsprachigkeit (kein hreflang) | `[Doku]` `docs/SEO-IMPLEMENTATION.md` |
 | Benutzerkonten, Datenbank, Zahlungen | `[Code]` (nicht vorhanden) |
@@ -64,7 +64,7 @@ Jede Anforderung nennt Herkunft, die massgebende Entscheidung (DEC), das Arbeits
 |---|---|---|---|---|---|
 | REQ-010 | Animierter Hintergrund **„Future-State“**: Glasfaser-Bündel von oben links, Wolke leuchtender Spitzen rechts der Mitte. Stränge und Lichtperlen **hellblau**; grosse unscharfe Bokeh-Scheiben und feiner Staub im Hintergrund golden bzw. neutral. Echtzeit-Berechnung per WebGL, keine Videodatei. | `[Auftrag]` `[Code]` `src/fibers.js` | DEC-002, DEC-003 | BP-002 | 220 Fasern à 400 Stützpunkte (Handy 120 à 260), 40 Bokeh, 800 Staub; reagiert auf Scroll, Zeiger, Kapitelwechsel |
 | REQ-011 | **Intro** von ca. 5 Sekunden: Fasern wachsen, Protokoll „verbunden“ für die vier Kompetenzfelder, Wortmarke „(ASCNET_)“, Prozentzähler bis 100 %, **Kapitel-Loader** (Ring mit sechs Segmenten, sechs Zeilen mit Blockbalken, Status WARTE/LÄDT/OK, Abschluss BEREIT). Prozentwerte ohne führende Nullen (dreistellig erst ab 100 %). | `[Auftrag]` `[Code]` `src/intro.js` | DEC-004 | BP-003 | Seite nach 5300 ms frei (`DONE_AT`), Ausblendbeginn 4600 ms; gemessen: Seite nach ca. 5 s bedienbar |
-| REQ-012 | Intro läuft **einmal pro Browser-Sitzung** (`sessionStorage` `ascnet-fs-intro-seen`), ist überspringbar (Button, Klick, Enter, Leertaste, Escape), entfällt bei „reduzierter Bewegung“. `?intro` in der Adresse erzwingt es. Kein sichtbarer Link dafür im Footer. | `[Auftrag]` `[Code]` | DEC-004 | BP-003 | Mit gesetztem Schlüssel kein Intro; mit `?intro` Intro läuft, Parameter wird aus der Adresse entfernt |
+| REQ-012 | Intro läuft **einmal pro Browser-Sitzung** (`sessionStorage` `ascnet-fs-intro-seen`), ist überspringbar (Button, Klick, Enter, Leertaste, Escape), entfällt bei „reduzierter Bewegung“ und bei Direktlinks auf ein Kapitel (z. B. `/#kontakt`, DEC-028). `?intro` in der Adresse erzwingt es. Kein sichtbarer Link dafür im Footer. | `[Auftrag]` `[Code]` | DEC-004 | BP-003 | Mit gesetztem Schlüssel kein Intro; mit `?intro` Intro läuft, Parameter wird aus der Adresse entfernt |
 | REQ-013 | **Navigation unten (Dock)**: Kapitelnummer, Kapitelname, Timeline mit Kapitelmarkern und ziehbarem Abspielkopf, Schalter „Motion“, Fortschritt in %. Oben Kapitel-Links (Desktop) bzw. Menü-Overlay (Handy). Pfeiltasten links/rechts springen zum vorherigen/nächsten Kapitel. Beim Sprung blendet der Inhalt kurz aus und ein Lichtimpuls läuft durch die Fasern. | `[Auftrag]` `[Code]` `src/chapters.js` | DEC-007 | BP-004 | Sprung zu „Preise“ landet bei `y` des Kapitels, Anzeige „05/06 Preise“; ArrowRight → „Kontakt“ |
 | REQ-014 | Schalter **„Motion“** hält die Hintergrund-Animation an (`localStorage` `ascnet-motion`). `prefers-reduced-motion` schaltet Intro, Sprung-Blenden und Animationen ab; die Szene wird dann als Standbild gezeigt. | `[Code]` | DEC-004 | BP-002, BP-004 | Mit reduzierter Bewegung kein Intro, Inhalte sofort sichtbar |
 
@@ -78,6 +78,7 @@ Jede Anforderung nennt Herkunft, die massgebende Entscheidung (DEC), das Arbeits
 | REQ-023 | Vier Leistungskarten: **Collaboration-Management**, **Identity-Management**, **Development**, **Business Intelligence**. Der Kartentext nennt die belegten Technologien (Exchange On-Prem/Hybrid, Teams; Active Directory, Entra ID, ADFS, MFA, SSO; .NET (C#), JavaScript, React, PowerShell; MS SQL Server, Data Warehouse, SSIS/SSAS, Power BI). | `[Auftrag]` (Satzteil-Ergänzung) `[Code]` | DEC-016 | BP-001, BP-011 | Begriffe stehen im statischen HTML und sind in `skills.json` belegt |
 | REQ-024 | **Skills-Fenster** je Leistung („( Details )“): Liste aus `skills.json` (Collaboration 8, Identity 8, Development 6, BI 6 Einträge) mit Level 1–5 und Legende. Öffnet per Button, schliesst per ✕, Hintergrund-Klick und Escape, stellt den Fokus wieder her. | `[Code]` `src/skills.js`, `src/skills.json` | DEC-016 | BP-001 | Fenster öffnet für alle vier Bereiche |
 | REQ-025 | Firmenangaben: ASCNET Solutions GmbH, **c/o Sarya AG, Chamerstrasse 174, 6300 Zug**. | `[Auftrag]` `[Code]` | DEC-021 | BP-006 | Adresse im Kontaktbereich, im JSON-LD und im Impressum identisch |
+| REQ-027 | **Leistungsseiten** (CHG-004): `/exchange-migration` und `/entra-id` mit eigenem Title, Description, Canonical und JSON-LD (`Service`), verlinkt aus den Leistungskarten Collaboration und Identity. Texte: CHG-004 §7. | `[Auftrag]` `[Code]` | DEC-027 | BP-019 | 200, `npm test` und `npm run test:browser` bestanden, Lighthouse SEO 100 `[Messung]` (lokal) |
 | REQ-026 | **Vorgehen** (`#vorgehen`, CHG-003) zwischen Leistungen und Preise: H2 „Erst verstehen // dann bauen“, Lead, vier Schritte als Karten (Analyse, Konzept, Umsetzung, Übergabe) mit je einem Ergebnis am Kartenfuss, Fusszeile „schriftlich // schrittweise // übergabefähig“. Keine Details-Buttons, kein Eintrag im JSON-LD und im Kalkulator. | `[Auftrag]` `[Code]` `src/index.html` | DEC-026 | BP-017 | Kapitel vorhanden, Dock zeigt „04/06 Vorgehen“; 4 → 2 → 1 Spalten ohne Überlauf; Aussagen von der Projektleitung bestätigt (OP-015) |
 
 ### 3.4 Funktionen
@@ -104,7 +105,7 @@ Jede Anforderung nennt Herkunft, die massgebende Entscheidung (DEC), das Arbeits
 |---|---|---|---|---|---|
 | REQ-050 | Je indexierbare Seite eigener **Title** und **Meta-Description**, `lang="de-CH"`, `meta robots`, **Canonical** auf `https://ascnet.ch/…` (ohne `www`, ohne `.html`). Titles und Wortlaut siehe `docs/SEO-IMPLEMENTATION.md`. | `[Auftrag]` `[Code]` | DEC-018 | BP-011 | Prüfskript: eindeutig, Title ≤ 56 Zeichen, Description 145–160, Canonical korrekt `[Messung]` |
 | REQ-051 | Open Graph und Twitter Card auf allen Inhaltsseiten; Bild: bestehendes Logo (`Logo_smart_dark_xl.png`, 1644×654). Favicon (ICO, 32 px, Apple-Touch) aus dem Logo abgeleitet. | `[Auftrag]` `[Code]` | DEC-018 | BP-011 | Tags vorhanden |
-| REQ-052 | `robots.txt` (Allow `/`, Disallow `/api/`, Sitemap-Verweis), `sitemap.xml` mit drei kanonischen URLs, `_headers` mit `X-Robots-Tag: noindex` für `*.pages.dev`. | `[Code]` | DEC-018 | BP-011 | Live: `text/plain`, `application/xml`, noindex auf pages.dev `[Messung]` |
+| REQ-052 | `robots.txt` (Allow `/`, Disallow `/api/`, Sitemap-Verweis), `sitemap.xml` mit sechs kanonischen URLs, `_headers` mit `X-Robots-Tag: noindex` für `*.pages.dev`. | `[Code]` | DEC-018 | BP-011 | Live: `text/plain`, `application/xml`, noindex auf pages.dev `[Messung]` |
 | REQ-053 | JSON-LD (ein Block, `@graph`): Organization (mit UID, MWST, Logo), WebSite, vier Services, Namen identisch zu den Karten. Keine erfundenen Profile, Bewertungen oder FAQ. | `[Auftrag]` `[Code]` | DEC-018 | BP-011 | `JSON.parse` gültig, genau ein Block `[Messung]` |
 | REQ-055 | `/Pages/default.aspx` (Startseite der früheren Website) leitet mit 301 auf `/` weiter (CHG-004). | `[Messung]` `[Code]` `src/_redirects` | DEC-018 | BP-018 | `npm test`: 301 auf `/` `[Messung]` (lokal) |
 | REQ-054 | Google Search Console: Domain-Property `ascnet.ch`, Sitemap eingereicht. Das Einrichten erfolgt manuell durch die Projektleitung. | `[Auftrag]` | DEC-020 | BP-013 | Auftraggeber bestätigt: Sitemap eingerichtet |
@@ -143,6 +144,7 @@ Alle Dateien aus `git ls-files` (Stand `0e6c95f`):
 |---|---|
 | `src/index.html` | Startseite: Head (SEO, OG, JSON-LD), Intro-Markup, Header, Dock, sechs Kapitel, Footer, Skills-Modal, Toast-Container, Skript-Einbindung |
 | `src/impressum.html`, `src/datenschutz.html`, `src/agb.html` | Rechtsseiten (Einstieg `legal.js`) |
+| `src/exchange-migration.html`, `src/entra-id.html` | Leistungsseiten (Einstieg `legal.js`) |
 | `src/404.html` | Fehlerseite (Einstieg `legal.js`, noindex) |
 | `src/main.js` | Einstieg der Startseite: Kalkulator, Scroll-Reveal, Tilt-Karten, Init von Fasern, Kapitel, Kontaktformular |
 | `src/legal.js` | Einstieg der Rechtsseiten (nur `main.css`) |

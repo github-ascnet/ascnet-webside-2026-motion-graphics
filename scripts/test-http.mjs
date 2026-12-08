@@ -10,7 +10,7 @@ import { test, before } from "node:test";
 import assert from "node:assert/strict";
 
 const BASE = (process.env.BASE_URL || "http://127.0.0.1:8788").replace(/\/$/, "");
-const PAGES = ["/", "/impressum", "/datenschutz", "/agb"];
+const PAGES = ["/", "/exchange-migration", "/entra-id", "/impressum", "/datenschutz", "/agb"];
 
 const get = (path, init) => fetch(BASE + path, { redirect: "manual", ...init });
 const text = async (path) => (await get(path)).text();
@@ -69,7 +69,7 @@ test("robots.txt: Sitemap-Verweis, /api/ gesperrt, Inhalt frei", async () => {
 test("Sitemap: nur kanonische Seiten, jede mit 200 und passendem Canonical", async () => {
   const xml = await text("/sitemap.xml");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs.sort(), ["https://ascnet.ch/", "https://ascnet.ch/agb", "https://ascnet.ch/datenschutz", "https://ascnet.ch/impressum"]);
+  assert.deepEqual(locs.sort(), ["https://ascnet.ch/", "https://ascnet.ch/agb", "https://ascnet.ch/datenschutz", "https://ascnet.ch/entra-id", "https://ascnet.ch/exchange-migration", "https://ascnet.ch/impressum"]);
   for (const loc of locs) {
     const path = new URL(loc).pathname;
     const html = await text(path);
@@ -126,6 +126,18 @@ test("Strukturierte Daten: ein gültiger JSON-LD-Block mit Organization, WebSite
   const org = graph.find((n) => n["@type"] === "Organization");
   assert.equal(org.identifier.value, "CHE-180.731.045");
   assert.match(org.address.streetAddress, /Chamerstrasse 174/);
+});
+
+test("Leistungsseiten: ein gültiger JSON-LD-Block (Service), von der Startseite verlinkt", async () => {
+  const home = await text("/");
+  for (const path of ["/exchange-migration", "/entra-id"]) {
+    const blocks = [...(await text(path)).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.equal(blocks.length, 1, `${path}: genau ein JSON-LD-Block`);
+    const service = JSON.parse(blocks[0][1]);
+    assert.equal(service["@type"], "Service");
+    assert.equal(service.url, "https://ascnet.ch" + path);
+    assert.ok(home.includes(`<a href="${path}"`), `${path}: kein Link auf der Startseite`);
+  }
 });
 
 test("Schweizer Schreibweise und keine Google-Dienste im HTML", async () => {

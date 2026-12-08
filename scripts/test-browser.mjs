@@ -126,8 +126,21 @@ test("Intro: spielt mit ?intro, ist nach ca. 5 s vorbei, kein Intro bei gesetzte
   await skipped.page.close();
 });
 
+test("Intro: entfällt bei Direktlinks, das Kapitel ist sofort sichtbar", async () => {
+  const { page } = await open("/#kontakt", { skipIntro: false });
+  await page.waitForSelector("body.is-live", { timeout: 2000 });
+  assert.equal(await page.evaluate(() => !!document.querySelector("#intro")), false, "Intro läuft trotz Direktlink");
+  const top = await page.$eval("#kontakt", (el) => Math.round(el.getBoundingClientRect().top));
+  assert.ok(Math.abs(top) < 150, `Kontakt liegt bei ${top}px`);
+  await page.close();
+
+  const start = await open("/", { skipIntro: false });
+  assert.equal(await start.page.evaluate(() => document.documentElement.classList.contains("skip-intro")), false, "Intro fehlt auf der Startseite");
+  await start.page.close();
+});
+
 test("Handyansicht: kein horizontaler Überlauf", async () => {
-  for (const path of ["/", "/impressum", "/datenschutz", "/agb"]) {
+  for (const path of ["/", "/exchange-migration", "/entra-id", "/impressum", "/datenschutz", "/agb"]) {
     const { page } = await open(path, { viewport: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true }, reduced: true });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 0, `${path}: ${overflow}px Überlauf`);

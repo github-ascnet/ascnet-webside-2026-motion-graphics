@@ -4,7 +4,7 @@
 |---|---|
 | ID / Datum | CHG-004 / 07.12.2026 |
 | Auftraggeber | Projektleitung ASCNET Solutions GmbH |
-| Status | BP-018 (Korrekturen) umgesetzt · BP-019 (Leistungsseiten) freigegeben am 08.12.2026, Umsetzung offen |
+| Status | umgesetzt (BP-018 live seit 08.12.2026; BP-019 und BP-020 am 08.12.2026 freigegeben) |
 
 ## 1. Änderung (in einem Satz)
 
@@ -15,19 +15,20 @@ ascnet.ch erhält je eine eigene Seite für Exchange-Migration und für Entra ID
 - Neu **REQ-055** (BP-018, umgesetzt): `/Pages/default.aspx` (Startseite der früheren Website) leitet mit 301 auf `/` weiter.
 - Neu **REQ-027** (BP-019, Entwurf): Zwei indexierbare Leistungsseiten `/exchange-migration` und `/entra-id` mit den Texten aus §7, erreichbar über die Leistungskarten der Startseite.
 - Abnahmekriterium BP-019: Beide Seiten liefern 200 mit eigenem Title (≤ 56 Zeichen), Description (145–160 Zeichen), Canonical, genau einer H1 und einem gültigen JSON-LD-Block; Sitemap mit sechs Adressen; je ein Link aus der Leistungskarte; 390 px ohne Überlauf; `npm test` und `npm run test:browser` bestanden; Lighthouse SEO 100.
-- Nicht-Scope: Seiten für Power BI, Development und Teams; Blog; weitere Sprachen; neue Gestaltung (die Seiten nutzen das bestehende Layout der Rechtsseiten); Kalkulator, Formular, Dock, Intro.
+- Nicht-Scope: Seiten für Power BI, Development und Teams; Blog; weitere Sprachen; neue Gestaltung (die Seiten nutzen das bestehende Layout der Rechtsseiten); Kalkulator, Formular, Dock. Das Intro wurde nachträglich aufgenommen (BP-020).
 
 ## 3. Betroffene Spezifikation
 
 | Typ | ID | Wirkung |
 |---|---|---|
 | Anforderung | REQ-055 | neu (BP-018) |
-| Anforderung | REQ-027 | neu (BP-019, Übernahme in `project_plan.md` bei Freigabe) |
-| Anforderung | REQ-023, REQ-052, REQ-053 | ändert bei Freigabe (Link in zwei Karten, Sitemap, Service-URLs) |
-| Scope | `project_plan.md` §2 | „zusätzliche Leistungsseiten“ ist heute ausgeschlossen; entfällt bei Freigabe |
+| Anforderung | REQ-027 | neu (BP-019, in `project_plan.md` übernommen) |
+| Anforderung | REQ-023, REQ-052, REQ-053 | ändert (Link in zwei Karten, Sitemap, Service-URLs) |
+| Scope | `project_plan.md` §2 | „zusätzliche Leistungsseiten“ war ausgeschlossen; entfällt für diese zwei Seiten |
 | Entscheidung | DEC-027 | neu |
 | Entscheidung | DEC-016, DEC-018 | bleiben gültig, für die Leistungsseiten durch DEC-027 ergänzt |
-| Arbeitspaket | BP-018, BP-019 | neu |
+| Entscheidung | DEC-028 | neu (kein Intro bei Direktlinks, ergänzt DEC-004) |
+| Arbeitspaket | BP-018, BP-019, BP-020 | neu |
 | Offener Punkt | OP-010 | gelöst (Indexierung geprüft) |
 | Offener Punkt | OP-016 | entstanden und gelöst (Aussagen am 08.12.2026 bestätigt) |
 
@@ -167,8 +168,8 @@ Der Abschnitt „Warum jetzt“ veraltet im April 2027 und ist dann anzupassen.
 ## 8. Auswirkungen ausserhalb des Codes
 
 - [ ] Datenschutzerklärung nachführen: nicht nötig (kein neuer Dienst)
-- [x] `sitemap.xml` `lastmod`: Startseite auf 26.10.2026 nachgeführt (BP-018); bei BP-019 neue Adressen ergänzen
-- [ ] JSON-LD und Meta-Texte anpassen (BP-019)
+- [x] `sitemap.xml`: `lastmod` nachgeführt (BP-018), zwei neue Adressen (BP-019)
+- [x] JSON-LD und Meta-Texte angepasst (BP-019)
 - [ ] Search Console (Projektleitung): nach BP-019 Indexierung der zwei neuen Seiten beantragen
 - [ ] Kalkulator-Referenzfall: unverändert (DEC-008)
 
@@ -177,11 +178,12 @@ Der Abschnitt „Warum jetzt“ veraltet im April 2027 und ist dann anzupassen.
 | Kriterium | Ergebnis | Nachweis |
 |---|---|---|
 | BP-018: Weiterleitung, Sitemap, AGB-Titel | erfüllt | `npm test` 11 bestanden, 3 übersprungen (Secrets, pages.dev); `npm run test:browser` 5 von 5 (07.12.2026, lokal) |
-| BP-018 live | nicht prüfbar | Deployment offen |
-| BP-019 | – | nicht begonnen |
+| BP-018 live | erfüllt | 08.12.2026: 301 und AGB-Titel live; `npm test` live 12 bestanden, 1 übersprungen, 1 fehlgeschlagen („Interne Links“: Cloudflare ersetzt E-Mail-Adressen durch `/cdn-cgi/l/email-protection`, das 404 liefert; nicht durch CHG-004 verursacht) |
+| BP-019 | erfüllt (lokal) | `npm test` 12 bestanden, 3 übersprungen; `npm run test:browser` 5 von 5; Überlauf 0 px bei 1440/800/390; Lighthouse SEO 100 auf allen sechs Seiten, Performance der Leistungsseiten 99 |
+| BP-019: Links auf `/#kontakt`, `/#preise`, `/#vorgehen` | erfüllt | Ziel stimmt (1440/390 px); seit BP-020 ohne vorheriges Intro (DEC-028) |
 
 ## 10. Abschluss
 
 - Freigabe durch: Projektleitung · 08.12.2026
-- Commit/Deployment: `[offen]`
+- Commit/Deployment: BP-018 `68b2448` · BP-019 und BP-020 im Folgecommit
 - SDD nachgeführt: `decisions.md`, `build_plan.md`, `project_plan.md` (OP-010, OP-016, REQ-055), `SEO-IMPLEMENTATION.md`, `Todo.md` (AI-Karte rückt auf CHG-005)
