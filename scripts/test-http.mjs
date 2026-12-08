@@ -101,6 +101,10 @@ test("Seiten: Titel, Description, lang, Robots, Canonical, Open Graph", async ()
       assert.ok(meta(html, new RegExp(`<meta property="${prop}" content="([^"]+)"`)), `${where}: ${prop}`);
     }
     assert.ok(meta(html, /<meta name="twitter:card" content="([^"]+)"/), `${where}: twitter:card`);
+    const image = new URL(meta(html, /<meta property="og:image" content="([^"]+)"/)).pathname;
+    const imageRes = await get(image);
+    assert.equal(imageRes.status, 200, `${where}: Vorschaubild ${image}`);
+    assert.match(imageRes.headers.get("content-type"), /^image\//, `${where}: Vorschaubild ${image}`);
     assert.match(html, /<link rel="icon"/, `${where}: Favicon`);
   }
 });

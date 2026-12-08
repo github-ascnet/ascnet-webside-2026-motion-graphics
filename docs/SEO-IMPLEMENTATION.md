@@ -150,7 +150,7 @@ Cloudflare Pages behandelt ein Projekt ohne `404.html` als Single-Page-App und l
 
 ### Social Metadata
 
-Open Graph (`og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` mit Grösse und Alt-Text) und `twitter:card=summary_large_image` auf allen drei Inhaltsseiten. Als Bild dient das bestehende Logo `img/Logo_smart_dark_xl.png` (1644 × 654 px). Es wurde keine neue Grafik erstellt.
+Open Graph (`og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` mit Grösse und Alt-Text) und `twitter:card=summary_large_image` auf allen Inhaltsseiten. Als Bild dient `img/og-image.jpg` (1200 × 630 px, seit CHG-005; zuvor das Logo).
 
 ### Structured Data (JSON-LD, nur Startseite)
 
@@ -162,7 +162,7 @@ Ein einziger Block mit `@graph`:
 | `WebSite` (`#website`) | Name, URL, `inLanguage de-CH`, `publisher` → Organization. Keine `SearchAction`, da es keine Suche gibt |
 | `Service` × 4 | Namen exakt wie die Leistungskarten, Beschreibung aus dem Kartentext, `provider` → Organization, `areaServed CH` |
 
-Nicht enthalten: `sameAs` (keine verifizierten Profile bekannt), Bewertungen, FAQ, BreadcrumbList.
+Nicht enthalten: `sameAs` und Personennamen (DEC-029), Bewertungen, FAQ, BreadcrumbList.
 
 ### Performance
 
@@ -272,15 +272,13 @@ Die Änderungen sind erst nach dem Deployment auf ascnet.ch wirksam. Nach dem Pu
 | Google Search Console einrichten und Sitemap einreichen (Abschnitt 5) | Google, Cloudflare DNS |
 | Cloudflare Web Analytics aktivieren, EU-Option wählen (Abschnitt 6) | Cloudflare-Dashboard |
 | Rich-Results-Test ausführen | Google |
-| Verifizierte Profile (z. B. LinkedIn-Firmenseite) nennen → als `sameAs` ergänzen | Inhaber |
 | `lastmod` in `src/sitemap.xml` bei Inhaltsänderungen nachführen | Repository |
 
 ### Empfehlungen (nicht umgesetzt, da ausserhalb des freigegebenen Umfangs)
 
 1. **CSS als Datei ausliefern** statt per JavaScript (`mini-css-extract-plugin`): früheres erstes Rendern. Das ist eine Architekturänderung am Build und eine neue Abhängigkeit.
-2. **Eigenes Open-Graph-Bild** im Format 1200 × 630 px: wirkt beim Teilen auf LinkedIn und Co. besser als das breite Logo.
 
-Umgesetzt am 15.10.2026 (zuvor hier empfohlen): verzögertes Laden der Karte, lokale Schriften.
+Umgesetzt am 15.10.2026 (zuvor hier empfohlen): verzögertes Laden der Karte, lokale Schriften. Am 08.12.2026: eigenes Open-Graph-Bild (CHG-005).
 
 ---
 

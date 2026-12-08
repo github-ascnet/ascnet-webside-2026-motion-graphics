@@ -73,6 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       renderList(btn.dataset.area);
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      modal.querySelector(".skill-dialog").scrollTop = 0;
       modal.querySelector("button[data-close-modal]").focus();
     });
   });

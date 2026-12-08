@@ -148,6 +148,37 @@ test("Handyansicht: kein horizontaler Überlauf", async () => {
   }
 });
 
+test("Skills-Fenster auf dem Handy: passt auf den Bildschirm, scrollt, schliesst per ✕", async () => {
+  for (const [width, height] of [[390, 844], [360, 640], [844, 390]]) {
+    const { page, errors } = await open("/", { viewport: { width, height, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, reduced: true });
+    for (const area of ["messaging", "iam", "development", "bi"]) {
+      const where = `${width}x${height} ${area}`;
+      await page.$eval(`.skill-btn[data-area="${area}"]`, (el) => el.click());
+      await sleep(300);
+      const state = await page.evaluate(() => {
+        const dialog = document.querySelector(".skill-dialog");
+        const close = dialog.querySelector("[data-close-modal]");
+        const inView = (r) => r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth;
+        dialog.scrollTop = dialog.scrollHeight;
+        const c = close.getBoundingClientRect();
+        const last = document.querySelector("#skill-list > div:last-child").getBoundingClientRect();
+        return {
+          dialog: inView(dialog.getBoundingClientRect()),
+          close: inView(c) && c.width >= 44 && c.height >= 44,
+          onTop: close.contains(document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2)),
+          last: last.bottom <= dialog.getBoundingClientRect().bottom,
+          wide: dialog.scrollWidth - dialog.clientWidth,
+        };
+      });
+      assert.deepEqual(state, { dialog: true, close: true, onTop: true, last: true, wide: 0 }, where);
+      await page.tap("#skill-modal button[data-close-modal]");
+      assert.equal(await page.$eval("#skill-modal", (e) => e.classList.contains("hidden")), true, `${where}: schliesst`);
+    }
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+});
+
 test("Dienste: keine Google-/Mapbox-Anfragen beim Laden, Karte lädt nach dem Scrollen", async (t) => {
   const { page, requests, errors } = await open("/");
   await sleep(1500);

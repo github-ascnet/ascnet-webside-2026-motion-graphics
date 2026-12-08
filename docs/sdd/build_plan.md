@@ -209,6 +209,26 @@ BP-001 ─┬─ BP-002 ── BP-003 ── BP-004 ── BP-005 ─┬─ BP-0
 - **REQ/DEC:** REQ-012 · DEC-028 · Spezifikation: `changes/CHG-004-leistungsseiten-exchange-entra.md`
 - **Status:** abgeschlossen (Live-Prüfung nach dem Deployment)
 
+## BP-021 Vorschaubild für geteilte Links (CHG-005)
+- **Ziel:** Geteilte Links zeigen ein passendes Bild.
+- **Scope:** `src/img/og-image.jpg`, Open-Graph- und Twitter-Bild auf sechs Seiten, Test. Nicht im Scope: LinkedIn-Profil (DEC-029), eigene Bilder je Seite.
+- **Voraussetzungen:** BP-011, BP-019.
+- **Dateien:** `src/img/og-image.jpg`, `src/*.html` (ohne 404), `scripts/test-http.mjs`, `docs/*`.
+- **Abschlusskriterien:** Bild auf allen sechs Seiten verlinkt und mit 200 abrufbar; `npm test` bestanden.
+- **Nachweis:** `[Messung]` 08.12.2026, lokal: `npm test` 12 bestanden, 3 übersprungen; `npm run test:browser` 6 von 6.
+- **REQ/DEC:** REQ-051 · DEC-029 · Spezifikation: `changes/CHG-005-vorschaubild.md`
+- **Status:** abgeschlossen (Live-Prüfung nach dem Deployment)
+
+## BP-022 Mobile Korrekturen, Erfahrung 25+ Jahre
+- **Ziel:** Das Skills-Fenster lässt sich auf jedem Bildschirm lesen und schliessen (REQ-024 war auf dem Handy nicht erfüllt); Erfahrungsangabe aktualisieren.
+- **Scope:** Fensterhöhe auf den Bildschirm begrenzt, Inhalt scrollt, Titel und ✕ bleiben stehen, ✕ mindestens 44 px; Kontakt-Button und Links am Ende der Leistungsseiten auf dem Handy zentriert; Headline der Startseite auf dem Handy (hochkant) 15vw statt 40 px, weiterhin linksbündig; «20+ Jahre» → «25+ Jahre» (IT-Erfahrung seit 1998, `[Auftrag]`). Nicht im Scope: Inhalte der Skills.
+- **Voraussetzungen:** BP-001, BP-005.
+- **Dateien:** `src/index.html`, `src/main.css`, `src/skills.js`, `src/exchange-migration.html`, `src/entra-id.html`, `scripts/test-browser.mjs`, `docs/sdd/*`.
+- **Abschlusskriterien:** Alle vier Fenster bei 390×844, 360×640 und 844×390 vollständig im Bild, bis zum letzten Eintrag scrollbar, per ✕ schliessbar.
+- **Nachweis:** `[Messung]` 08.12.2026, lokal: `npm test` 12 bestanden, 3 übersprungen; `npm run test:browser` 7 von 7 (neuer Test für das Fenster). Emuliert, nicht auf einem echten Gerät.
+- **REQ/DEC:** REQ-021, REQ-022, REQ-024
+- **Status:** abgeschlossen (Live-Prüfung nach dem Deployment)
+
 ---
 
 ## Vorlage für neue Arbeitspakete

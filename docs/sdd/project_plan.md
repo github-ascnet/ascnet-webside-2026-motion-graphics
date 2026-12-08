@@ -73,10 +73,10 @@ Jede Anforderung nennt Herkunft, die massgebende Entscheidung (DEC), das Arbeits
 | ID | Anforderung | Herkunft | DEC | BP | Abnahme |
 |---|---|---|---|---|---|
 | REQ-020 | Sechs Kapitel mit festen Ankern: `#hero` (Start), `#mehrwert`, `#leistungen`, `#vorgehen`, `#preise`, `#kontakt`, je mit `data-scene` und `data-scene-title`. | `[Code]` `src/index.html` | DEC-007, DEC-026 | BP-001, BP-004, BP-017 | Alle sechs Sektionen vorhanden, Marker in der Timeline |
-| REQ-021 | Hero: Slogan „Innovation verbindet // Wissen bewegt“ als einzige H1, Kurztext, Button „Kontakt aufnehmen“, Kurzprofil „20+ Jahre“. | `[Code]` `[Auftrag]` | DEC-015 | BP-005 | Eine H1 pro Seite |
-| REQ-022 | Mehrwert: „Ihr Nutzen ist unser massstab“ mit Kernaussage 20+ Jahre, Orientierung, Klarheit, Entscheidungsstärke. | `[Code]` | – | BP-001, BP-005 | Text vorhanden |
+| REQ-021 | Hero: Slogan „Innovation verbindet // Wissen bewegt“ als einzige H1, Kurztext, Button „Kontakt aufnehmen“, Kurzprofil „25+ Jahre“. | `[Code]` `[Auftrag]` | DEC-015 | BP-005 | Eine H1 pro Seite |
+| REQ-022 | Mehrwert: „Ihr Nutzen ist unser massstab“ mit Kernaussage 25+ Jahre, Orientierung, Klarheit, Entscheidungsstärke. | `[Code]` | – | BP-001, BP-005 | Text vorhanden |
 | REQ-023 | Vier Leistungskarten: **Collaboration-Management**, **Identity-Management**, **Development**, **Business Intelligence**. Der Kartentext nennt die belegten Technologien (Exchange On-Prem/Hybrid, Teams; Active Directory, Entra ID, ADFS, MFA, SSO; .NET (C#), JavaScript, React, PowerShell; MS SQL Server, Data Warehouse, SSIS/SSAS, Power BI). | `[Auftrag]` (Satzteil-Ergänzung) `[Code]` | DEC-016 | BP-001, BP-011 | Begriffe stehen im statischen HTML und sind in `skills.json` belegt |
-| REQ-024 | **Skills-Fenster** je Leistung („( Details )“): Liste aus `skills.json` (Collaboration 8, Identity 8, Development 6, BI 6 Einträge) mit Level 1–5 und Legende. Öffnet per Button, schliesst per ✕, Hintergrund-Klick und Escape, stellt den Fokus wieder her. | `[Code]` `src/skills.js`, `src/skills.json` | DEC-016 | BP-001 | Fenster öffnet für alle vier Bereiche |
+| REQ-024 | **Skills-Fenster** je Leistung („( Details )“): Liste aus `skills.json` (Collaboration 8, Identity 8, Development 6, BI 6 Einträge) mit Level 1–5 und Legende. Öffnet per Button, schliesst per ✕, Hintergrund-Klick und Escape, stellt den Fokus wieder her. Nie höher als der Bildschirm; der Inhalt scrollt im Fenster (BP-022). | `[Code]` `src/skills.js`, `src/skills.json` | DEC-016 | BP-001 | Fenster öffnet für alle vier Bereiche |
 | REQ-025 | Firmenangaben: ASCNET Solutions GmbH, **c/o Sarya AG, Chamerstrasse 174, 6300 Zug**. | `[Auftrag]` `[Code]` | DEC-021 | BP-006 | Adresse im Kontaktbereich, im JSON-LD und im Impressum identisch |
 | REQ-027 | **Leistungsseiten** (CHG-004): `/exchange-migration` und `/entra-id` mit eigenem Title, Description, Canonical und JSON-LD (`Service`), verlinkt aus den Leistungskarten Collaboration und Identity. Texte: CHG-004 §7. | `[Auftrag]` `[Code]` | DEC-027 | BP-019 | 200, `npm test` und `npm run test:browser` bestanden, Lighthouse SEO 100 `[Messung]` (lokal) |
 | REQ-026 | **Vorgehen** (`#vorgehen`, CHG-003) zwischen Leistungen und Preise: H2 „Erst verstehen // dann bauen“, Lead, vier Schritte als Karten (Analyse, Konzept, Umsetzung, Übergabe) mit je einem Ergebnis am Kartenfuss, Fusszeile „schriftlich // schrittweise // übergabefähig“. Keine Details-Buttons, kein Eintrag im JSON-LD und im Kalkulator. | `[Auftrag]` `[Code]` `src/index.html` | DEC-026 | BP-017 | Kapitel vorhanden, Dock zeigt „04/06 Vorgehen“; 4 → 2 → 1 Spalten ohne Überlauf; Aussagen von der Projektleitung bestätigt (OP-015) |
@@ -104,7 +104,7 @@ Jede Anforderung nennt Herkunft, die massgebende Entscheidung (DEC), das Arbeits
 | ID | Anforderung | Herkunft | DEC | BP | Abnahme |
 |---|---|---|---|---|---|
 | REQ-050 | Je indexierbare Seite eigener **Title** und **Meta-Description**, `lang="de-CH"`, `meta robots`, **Canonical** auf `https://ascnet.ch/…` (ohne `www`, ohne `.html`). Titles und Wortlaut siehe `docs/SEO-IMPLEMENTATION.md`. | `[Auftrag]` `[Code]` | DEC-018 | BP-011 | Prüfskript: eindeutig, Title ≤ 56 Zeichen, Description 145–160, Canonical korrekt `[Messung]` |
-| REQ-051 | Open Graph und Twitter Card auf allen Inhaltsseiten; Bild: bestehendes Logo (`Logo_smart_dark_xl.png`, 1644×654). Favicon (ICO, 32 px, Apple-Touch) aus dem Logo abgeleitet. | `[Auftrag]` `[Code]` | DEC-018 | BP-011 | Tags vorhanden |
+| REQ-051 | Open Graph und Twitter Card auf allen Inhaltsseiten; Bild: `img/og-image.jpg` (1200×630, CHG-005). Favicon (ICO, 32 px, Apple-Touch) aus dem Logo abgeleitet. | `[Auftrag]` `[Code]` | DEC-018 | BP-011 | Tags vorhanden |
 | REQ-052 | `robots.txt` (Allow `/`, Disallow `/api/`, Sitemap-Verweis), `sitemap.xml` mit sechs kanonischen URLs, `_headers` mit `X-Robots-Tag: noindex` für `*.pages.dev`. | `[Code]` | DEC-018 | BP-011 | Live: `text/plain`, `application/xml`, noindex auf pages.dev `[Messung]` |
 | REQ-053 | JSON-LD (ein Block, `@graph`): Organization (mit UID, MWST, Logo), WebSite, vier Services, Namen identisch zu den Karten. Keine erfundenen Profile, Bewertungen oder FAQ. | `[Auftrag]` `[Code]` | DEC-018 | BP-011 | `JSON.parse` gültig, genau ein Block `[Messung]` |
 | REQ-055 | `/Pages/default.aspx` (Startseite der früheren Website) leitet mit 301 auf `/` weiter (CHG-004). | `[Messung]` `[Code]` `src/_redirects` | DEC-018 | BP-018 | `npm test`: 301 auf `/` `[Messung]` (lokal) |
@@ -158,7 +158,7 @@ Alle Dateien aus `git ls-files` (Stand `0e6c95f`):
 | `src/plz.json` | Onsite-Zuschlag je PLZ-Prefix (in `main.js` importiert) |
 | `src/main.css` | Alle Styles (Tailwind 4 + Layer `components`), Design-Variablen |
 | `src/fonts.css`, `src/fonts/*` | lokale Schriften und Lizenzen |
-| `src/img/*` | Logo (Original, Dunkel, Dunkel-xl), Favicons |
+| `src/img/*` | Logo (Original, Dunkel, Dunkel-xl), Favicons, Vorschaubild für geteilte Links |
 | `src/favicon.ico`, `src/robots.txt`, `src/sitemap.xml`, `src/_headers`, `src/_redirects` | SEO- und Hosting-Dateien (statisch) |
 | `webpack.config.js` | Build: zwei Einstiege (`main`, `legal`), HTML-Seiten, statische Dateien (`STATIC_FILES`), Build-Variablen, Dev-Server (Proxy `/api`, Clean URLs), `.env`-Leser |
 | `package.json`, `package-lock.json` | Skripte, Abhängigkeiten (Webpack 5, Tailwind 4, PostCSS, Wrangler 4.142.0) |
@@ -235,7 +235,7 @@ Diese Punkte wurden beim INIT festgestellt und **nicht** stillschweigend korrigi
 | OP-002 | ~~`wrangler.jsonc` in Workers-Syntax~~ **erledigt** (CHG-001, DEC-023): Datei entfernt. | erledigt | `[Code]` `[Doku]` |
 | OP-003 | ~~`.github/copilot-instructions.md` veraltet~~ **erledigt** (CHG-001): Datei entfernt. | erledigt | `[Code]` |
 | OP-004 | ~~Ungenutztes SVG im Build, veraltete `tailwind.config.js`~~ **erledigt** (CHG-001): SVG nach `docs/logo/` verschoben (nicht mehr im Build), `tailwind.config.js` entfernt. | erledigt | `[Code]` |
-| OP-005 | Altes Pages-Projekt `ascnet-web-2025` besteht noch; Löschung nach stabilem Betrieb vorgesehen, nicht bestätigt. | offene Aufgabe | `[Auftrag]` |
+| OP-005 | ~~Altes Pages-Projekt `ascnet-web-2025` besteht noch~~ **erledigt** (08.12.2026): von der Projektleitung gelöscht. | erledigt | `[Auftrag]` `[Messung]` |
 | OP-006 | Ausserhalb des Repos nicht bestätigt: EmailJS „Use Private Key“ aktiv; EmailJS-Vorlage nutzt `{{name}}` statt `{{fullName}}`; Mapbox-Token auf ascnet.ch beschränkt; Turnstile-Hostnames (`ascnet.ch`, `www.ascnet.ch`) eingetragen; Rate-Limiting-Regel für `/api/contact` (optional). | fehlende Information | `[Doku]` |
 | OP-007 | ~~Copyright-Jahr uneinheitlich~~ **erledigt** (CHG-001): alle Seiten „©2026“. | erledigt | `[Code]` |
 | OP-008 | Bezeichner stammen aus früheren Entwurfsständen: in `chapters.js` Parametername `waveCtrl`, Kommentar „Welle“; Fasern-API `scatter`/`form` (aus der Wellen-Phase). Funktional unkritisch. | dokumentarisch | `[Code]` |

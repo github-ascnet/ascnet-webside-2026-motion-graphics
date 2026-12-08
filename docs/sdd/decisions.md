@@ -40,6 +40,7 @@ Rückwärts erfasst (SDD-Modus **INIT**), Stand 15.10.2026. Jeder Eintrag beschr
 | DEC-026 | Kapitel „Vorgehen“ als sechstes Kapitel | gültig | REQ-011/013/020/026 |
 | DEC-027 | Eigene Leistungsseiten für Exchange und Entra ID | gültig | REQ-027 |
 | DEC-028 | Kein Intro bei Direktlinks | gültig | REQ-012 |
+| DEC-029 | Vorschaubild für geteilte Links, keine Personennamen | gültig | REQ-051/053 |
 
 ---
 
@@ -156,7 +157,7 @@ Rückwärts erfasst (SDD-Modus **INIT**), Stand 15.10.2026. Jeder Eintrag beschr
 - **Konsequenzen:** Weitere Schriftschnitte oder Zeichensätze müssen in `src/fonts/` und `src/fonts.css` ergänzt werden.
 
 ## DEC-018 SEO-Grundsätze
-- **Status:** gültig · **Datum:** 15.10.2026
+- **Status:** gültig (Punkt 7 betreffend Bild ersetzt durch DEC-029) · **Datum:** 15.10.2026
 - **Entscheid:**
   1. Kanonische Adressen: `https://ascnet.ch/`, `/impressum`, `/datenschutz`, `/agb` (ohne `www`, ohne `.html`); interne Links zeigen darauf.
   2. `lang="de-CH"`; Schweizer Schreibweise („ss“).
@@ -232,3 +233,11 @@ Rückwärts erfasst (SDD-Modus **INIT**), Stand 15.10.2026. Jeder Eintrag beschr
 - **Kontext:** Wer über eine Leistungsseite auf „Kontakt aufnehmen“ klickt, sah beim ersten Besuch zuerst rund 5 s Intro.
 - **Entscheid:** Enthält die Adresse beim Laden einen Anker (`/#kontakt`, `/#preise` …), entfällt das Intro. Es gilt dadurch nicht als gesehen; `?intro` erzwingt es weiterhin. DEC-004 bleibt sonst unverändert.
 - **Konsequenzen:** Auch das Neuladen einer Adresse mit Anker zeigt kein Intro.
+
+## DEC-029 Vorschaubild für geteilte Links, keine Personennamen
+- **Status:** gültig · **Datum:** 08.12.2026 · **Herkunft:** `[Auftrag]` (CHG-005)
+- **Kontext:** Beim Teilen (z. B. auf LinkedIn) erschien das breite Logo statt eines Bildes im üblichen Format (DEC-018 Punkt 7).
+- **Entscheid:**
+  1. Ein gemeinsames Vorschaubild `src/img/og-image.jpg` (1200 × 630 px) für alle sechs Inhaltsseiten. Ersetzt DEC-018 Punkt 7, soweit er das Bild betrifft.
+  2. Der Name der Projektleitung erscheint nicht auf der Website, auch nicht im Quelltext (JSON-LD). Ein persönliches LinkedIn-Profil wird deshalb nicht hinterlegt; DEC-018 Punkt 6 bleibt unverändert.
+- **Konsequenzen:** Ändern sich Leistungen oder Logo, muss das Bild neu erstellt werden. Eine LinkedIn-Firmenseite könnte als `sameAs` zur Organization ergänzt werden.

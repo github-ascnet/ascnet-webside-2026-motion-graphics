@@ -1,6 +1,6 @@
 # Todo
 
-Offene Aufgaben, die nicht in der Spezifikation (`docs/sdd/`) stehen, weil sie nicht beauftragt oder zurückgestellt sind. Vor der Umsetzung als Änderung nach `docs/sdd/templates/change.md` anlegen (nächste freie Nummer: CHG-005).
+Offene Aufgaben, die nicht in der Spezifikation (`docs/sdd/`) stehen, weil sie nicht beauftragt oder zurückgestellt sind. Vor der Umsetzung als Änderung nach `docs/sdd/templates/change.md` anlegen (nächste freie Nummer: CHG-006).
 
 ---
 
@@ -82,11 +82,11 @@ Offene Aufgaben, die nicht in der Spezifikation (`docs/sdd/`) stehen, weil sie n
 - `test-http.mjs`, JSON-LD-Test: «4 Services» → «5 Services» und im Typen-Array ein fünftes `"Service"`.
 - `test-browser.mjs`, Test «Navigation …»: nach dem Schliessen des Identity-Fensters `.skill-btn[data-area="ai"]` klicken und 6 Einträge in `#skill-list > div` erwarten.
 
-**e) SDD nachführen (CHG-005, nächste freie Nummern: DEC-029, BP-021, OP-017):**
+**e) SDD nachführen (CHG-006, nächste freie Nummern: DEC-030, BP-023, OP-017):**
 
 - `project_plan.md`: Einleitung (fünf Leistungsfelder), REQ-023 (fünf Karten), REQ-024 (AI 6 Einträge), Stand, offener Punkt für Level und Datenschutz-Zusage.
 - `decisions.md`: DEC-016 ergänzen (Quelle LinkedIn-Profil, BI-Eintrag umbenannt); neue DEC «AI-Methode als fünftes Leistungsfeld, nicht im Kalkulator, Intro unverändert».
-- `build_plan.md`: neues BP; `changes/CHG-005-…md` nach Vorlage; DEC-Index-Tabelle ergänzen.
+- `build_plan.md`: neues BP; `changes/CHG-006-…md` nach Vorlage; DEC-Index-Tabelle ergänzen.
 
 ### Prüfung nach der Umsetzung
 
@@ -103,3 +103,12 @@ Der Kartentext nutzt nur Begriffe aus dem LinkedIn-Profil (DEC-016: keine unbele
 - Eckwerte sind Annahmen: Haftungsgrenze CHF 100'000, Gewährleistung 12 Monate, Verzugszins 5 %, Zahlungsfrist 30 Tage, Abnahme nach 10 Arbeitstagen, Gerichtsstand Zug.
 - Link in Ziffer 14 (DVS-AGB, Ausgabe März 2025) zeigt auf die Kopie des Kantons Solothurn. Durch die offizielle DVS-Quelle ersetzen.
 - Erst danach in Offerten verweisen: «Es gelten die AGB der ASCNET Solutions GmbH, Fassung Oktober 2026, unter ascnet.ch/agb».
+
+---
+
+## 3. DMARC für ascnet.ch verschärfen
+
+**Stand 08.12.2026:** SPF, DKIM und DMARC sind eingerichtet, Testmail an Gmail mit PASS bei allen drei. DMARC steht auf `p=none` (nur beobachten), die Berichte gehen an Cloudflare.
+
+- [ ] **Ab 05.01.2027: `p=none` → `p=quarantine`.** In Cloudflare unter **Email → DMARC Management** prüfen, ob nur Microsoft als Absender erscheint und alles besteht. Wenn ja: unter **DNS → Records** im TXT-Eintrag `_dmarc` nur `p=none` durch `p=quarantine` ersetzen, den Teil mit `rua=` stehen lassen. Erscheint ein unbekannter oder fehlschlagender Absender: zuerst klären, noch nicht umstellen.
+- [ ] **Ab 05.02.2027: `p=quarantine` → `p=reject`.** Nur wenn der erste Schritt etwa einen Monat ohne Probleme läuft. Berichte nochmals prüfen, dann im selben Eintrag `p=quarantine` durch `p=reject` ersetzen.

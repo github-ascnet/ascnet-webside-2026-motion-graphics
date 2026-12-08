@@ -799,6 +799,15 @@ body.is-live .topbar {
     display: none;
   }
 }
+/* Handy hochkant: Headline füllt die Breite */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero {
+    padding-top: calc(var(--bar-t) + 1.5rem);
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 15vw, 4rem);
+  }
+}
 
 /* Eröffnung: Hero-Inhalte erscheinen, sobald das Intro das Bild freigibt */
 .hero-kicker,
@@ -1870,11 +1879,28 @@ body.is-live .dock {
    Skills-Modal
    ========================================================== */
 
+/* Nie höher als der Bildschirm: Der Inhalt scrollt im Fenster, Titel und ✕ bleiben stehen */
 .skill-dialog {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--line-strong);
   background: rgba(32, 32, 32, 0.96);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+}
+.skill-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+  background: #202020;
+}
+/* Touch: Seite hinter dem offenen Fenster nicht mitscrollen */
+@media (pointer: coarse) {
+  html:has(#skill-modal.flex) {
+    overflow: hidden;
+  }
 }
 #skill-modal.flex .skill-dialog {
   animation: dialogIn 0.5s var(--ease-out) both;
