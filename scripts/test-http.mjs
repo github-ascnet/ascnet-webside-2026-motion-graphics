@@ -46,6 +46,12 @@ test("Statuscodes und Content-Types", async () => {
   }
 });
 
+test("Alte Adresse: 301 auf die Startseite", async () => {
+  const res = await get("/Pages/default.aspx");
+  assert.equal(res.status, 301);
+  assert.equal(new URL(res.headers.get("location"), BASE).pathname, "/");
+});
+
 test("404-Seite: noindex, kein Soft-404", async () => {
   const html = await text("/gibtsnicht");
   assert.match(html, /<meta name="robots" content="noindex/);

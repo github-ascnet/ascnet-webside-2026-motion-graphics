@@ -38,6 +38,7 @@ Rückwärts erfasst (SDD-Modus **INIT**), Stand 15.10.2026. Jeder Eintrag beschr
 | DEC-024 | Prüfskripte im Repository | gültig | REQ-063 |
 | DEC-025 | Eigene AGB als Anbieterin, DVS-AGB nur auf Verlangen | gültig | REQ-043 |
 | DEC-026 | Kapitel „Vorgehen“ als sechstes Kapitel | gültig | REQ-011/013/020/026 |
+| DEC-027 | Eigene Leistungsseiten für Exchange und Entra ID | gültig | REQ-027 |
 
 ---
 
@@ -215,3 +216,12 @@ Rückwärts erfasst (SDD-Modus **INIT**), Stand 15.10.2026. Jeder Eintrag beschr
 - **Entscheid:** Neues Kapitel `#vorgehen` zwischen Leistungen und Preise mit vier Schritten (Analyse, Konzept, Umsetzung, Übergabe) und je einem greifbaren Ergebnis. Darstellung mit den bestehenden Kartenklassen (`frame service-card`), ohne Tilt-Effekt und ohne Details-Button. Kein Eintrag im JSON-LD (keine Leistung), keine Änderung am Kalkulator (DEC-008) und am Intro-Protokoll (vier Kompetenzfelder). DEC-004 Punkt 5 gilt sinngemäss für sechs Kapitel; der Loader-Versatz `ROW_STEP` sinkt von 0.62 auf 0.55 s, damit alle sechs Zeilen vor dem Ausblenden (4.6 s) fertig sind (Ende 4.15 s).
 - **Begründung:** Die Frage nach dem Ablauf stellt sich zwischen Leistungen und Preise; konkrete Ergebnisse statt Werte-Prosa. Den Gedanken „erst Spezifikation, dann Umsetzung“ trägt das Kapitel ohne die zurückgestellte AI-Karte (Todo.md Punkt 1).
 - **Konsequenzen:** Kapitelzähler, obere Navigation, Mobile-Menü und Loader zählen sechs Kapitel; Dock und Timeline leiten die Zahl selbst aus `data-scene` ab. Die Aussagen im Kapitel sind Zusagen an Kunden und von der Projektleitung zu bestätigen (OP-015).
+
+## DEC-027 Eigene Leistungsseiten für Exchange und Entra ID
+- **Status:** gültig · **Datum:** 08.12.2026 · **Herkunft:** `[Auftrag]` Priorität Exchange und Entra ID; `[Messung]` Search Console (CHG-004)
+- **Kontext:** Eine Inhaltsseite deckt vier Leistungsfelder ab; in den ausgewiesenen Suchanfragen kommen Exchange und Entra ID nicht vor. Power BI ist laut Projektleitung nicht wichtig.
+- **Entscheid:**
+  1. Zwei Seiten `/exchange-migration` und `/entra-id` im Layout der Rechtsseiten (Einstieg `legal.js`), ohne Intro, Dock und Fasern.
+  2. Als Beleg für Fachbegriffe gilt auf diesen Seiten neben `src/skills.json` auch das veröffentlichte LinkedIn-Profil (Ergänzung zu DEC-016; für die Karten bleibt DEC-016 unverändert).
+  3. Je Seite ein JSON-LD-Block mit einem `Service`; kein FAQ- und kein Breadcrumb-Markup (DEC-018 Punkt 6).
+- **Konsequenzen:** Der Ausschluss „zusätzliche Leistungsseiten“ in `project_plan.md` §2 entfällt für diese zwei Seiten. Aussagen mit Frist (EWS-Abschaltung April 2027) müssen nachgeführt werden.

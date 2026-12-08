@@ -179,6 +179,25 @@ BP-001 ─┬─ BP-002 ── BP-003 ── BP-004 ── BP-005 ─┬─ BP-0
 - **REQ/DEC:** REQ-011, REQ-013, REQ-020, REQ-026 · DEC-026 · Spezifikation: `changes/CHG-003-kapitel-vorgehen.md`
 - **Status:** abgeschlossen (Aussagen zu bestätigen, OP-015)
 
+## BP-018 SEO-Korrekturen (CHG-004)
+- **Ziel:** Befunde aus der Search-Console-Auswertung vom 07.12.2026 beheben.
+- **Scope:** 301 von `/Pages/default.aspx` auf `/` (`src/_redirects`, `STATIC_FILES`), `lastmod` der Startseite, falscher `og:title` der AGB-Seite („Datenschutzerklärung“), Test für die Weiterleitung. Nicht im Scope: Leistungsseiten (BP-019).
+- **Voraussetzungen:** BP-011.
+- **Dateien:** `src/_redirects`, `src/sitemap.xml`, `src/agb.html`, `webpack.config.js`, `scripts/test-http.mjs`, `docs/*`.
+- **Abschlusskriterien:** `/Pages/default.aspx` liefert 301 auf `/`; `npm test` und `npm run test:browser` bestanden.
+- **Nachweis:** `[Messung]` 07.12.2026, lokal: `npm test` 11 bestanden, 3 übersprungen; `npm run test:browser` 5 von 5. Live nicht geprüft (Deployment offen).
+- **REQ/DEC:** REQ-055 · DEC-018, DEC-022 · Spezifikation: `changes/CHG-004-leistungsseiten-exchange-entra.md`
+- **Status:** abgeschlossen (Live-Prüfung nach dem Deployment)
+
+## BP-019 Leistungsseiten Exchange und Entra ID (CHG-004)
+- **Ziel:** Exchange-Migration und Entra ID / Active Directory über Google einzeln auffindbar machen.
+- **Scope:** Seiten `/exchange-migration` und `/entra-id` mit den Texten aus CHG-004 §7, Link in zwei Leistungskarten, Service-URLs im JSON-LD der Startseite, Sitemap, Build-Einträge und Dev-Rewrites, Links auf der 404-Seite, Prüfskripte. Nicht im Scope: weitere Leistungsseiten, neue Gestaltung, Kalkulator, Formular, Dock, Intro.
+- **Voraussetzungen:** BP-018, DEC-027.
+- **Dateien:** `src/exchange-migration.html`, `src/entra-id.html`, `src/index.html`, `src/404.html`, `src/main.css` (nur falls für den Kartenlink nötig), `src/sitemap.xml`, `webpack.config.js`, `scripts/*`, `docs/*`.
+- **Abschlusskriterien:** siehe CHG-004 §2.
+- **REQ/DEC:** REQ-027 · DEC-027 · Spezifikation: `changes/CHG-004-leistungsseiten-exchange-entra.md`
+- **Status:** geplant (freigegeben 08.12.2026)
+
 ---
 
 ## Vorlage für neue Arbeitspakete

@@ -106,6 +106,7 @@ Jede Anforderung nennt Herkunft, die massgebende Entscheidung (DEC), das Arbeits
 | REQ-051 | Open Graph und Twitter Card auf allen Inhaltsseiten; Bild: bestehendes Logo (`Logo_smart_dark_xl.png`, 1644×654). Favicon (ICO, 32 px, Apple-Touch) aus dem Logo abgeleitet. | `[Auftrag]` `[Code]` | DEC-018 | BP-011 | Tags vorhanden |
 | REQ-052 | `robots.txt` (Allow `/`, Disallow `/api/`, Sitemap-Verweis), `sitemap.xml` mit drei kanonischen URLs, `_headers` mit `X-Robots-Tag: noindex` für `*.pages.dev`. | `[Code]` | DEC-018 | BP-011 | Live: `text/plain`, `application/xml`, noindex auf pages.dev `[Messung]` |
 | REQ-053 | JSON-LD (ein Block, `@graph`): Organization (mit UID, MWST, Logo), WebSite, vier Services, Namen identisch zu den Karten. Keine erfundenen Profile, Bewertungen oder FAQ. | `[Auftrag]` `[Code]` | DEC-018 | BP-011 | `JSON.parse` gültig, genau ein Block `[Messung]` |
+| REQ-055 | `/Pages/default.aspx` (Startseite der früheren Website) leitet mit 301 auf `/` weiter (CHG-004). | `[Messung]` `[Code]` `src/_redirects` | DEC-018 | BP-018 | `npm test`: 301 auf `/` `[Messung]` (lokal) |
 | REQ-054 | Google Search Console: Domain-Property `ascnet.ch`, Sitemap eingereicht. Das Einrichten erfolgt manuell durch die Projektleitung. | `[Auftrag]` | DEC-020 | BP-013 | Auftraggeber bestätigt: Sitemap eingerichtet |
 
 ### 3.7 Betrieb, Qualität
@@ -156,7 +157,7 @@ Alle Dateien aus `git ls-files` (Stand `0e6c95f`):
 | `src/main.css` | Alle Styles (Tailwind 4 + Layer `components`), Design-Variablen |
 | `src/fonts.css`, `src/fonts/*` | lokale Schriften und Lizenzen |
 | `src/img/*` | Logo (Original, Dunkel, Dunkel-xl), Favicons |
-| `src/favicon.ico`, `src/robots.txt`, `src/sitemap.xml`, `src/_headers` | SEO- und Hosting-Dateien (statisch) |
+| `src/favicon.ico`, `src/robots.txt`, `src/sitemap.xml`, `src/_headers`, `src/_redirects` | SEO- und Hosting-Dateien (statisch) |
 | `webpack.config.js` | Build: zwei Einstiege (`main`, `legal`), HTML-Seiten, statische Dateien (`STATIC_FILES`), Build-Variablen, Dev-Server (Proxy `/api`, Clean URLs), `.env`-Leser |
 | `package.json`, `package-lock.json` | Skripte, Abhängigkeiten (Webpack 5, Tailwind 4, PostCSS, Wrangler 4.142.0) |
 | `postcss.config.js` | PostCSS-Konfiguration für Tailwind 4 |
@@ -237,9 +238,10 @@ Diese Punkte wurden beim INIT festgestellt und **nicht** stillschweigend korrigi
 | OP-007 | ~~Copyright-Jahr uneinheitlich~~ **erledigt** (CHG-001): alle Seiten „©2026“. | erledigt | `[Code]` |
 | OP-008 | Bezeichner stammen aus früheren Entwurfsständen: in `chapters.js` Parametername `waveCtrl`, Kommentar „Welle“; Fasern-API `scatter`/`form` (aus der Wellen-Phase). Funktional unkritisch. | dokumentarisch | `[Code]` |
 | OP-009 | ~~Keine automatisierten Tests~~ **erledigt** (CHG-001, DEC-024): `scripts/` mit `npm test`, `npm run test:browser`, `npm run lighthouse`. Die Tests prüfen nur den Ist-Stand. | erledigt | `[Code]` |
-| OP-010 | Web Analytics und Search Console sind laut Projektleitung eingerichtet; der Beacon ist live nachgewiesen, die Indexierung der drei Seiten wurde nicht geprüft. | fehlende Information | `[Messung]` |
-| OP-011 | `sitemap.xml`: `lastmod` ist von Hand gepflegt (alle drei Seiten 2026-10-15). | Pflegeaufwand | `[Code]` |
+| OP-010 | ~~Indexierung nicht geprüft~~ **erledigt** (CHG-004): Laut Search Console sind drei Seiten indexiert (Stand 04.12.2026); Start, Impressum und Datenschutz erscheinen in den Suchergebnissen. | erledigt | `[Messung]` |
+| OP-011 | `sitemap.xml`: `lastmod` ist von Hand gepflegt. | Pflegeaufwand | `[Code]` |
 | OP-012 | Lokale Sicherungen früherer Entwurfsstände (`_backup_*`) liegen ausserhalb des Gits und sind absichtlich nicht dokumentiert. | Hinweis | `[Auftrag]` |
 | OP-014 | **AGB (`/agb`) nicht juristisch geprüft.** Der Text ist ein Entwurf (Haftungsgrenze CHF 100'000, Gewährleistung 12 Monate, Verzugszins 5 %, Gerichtsstand Zug sind Annahmen der Entwurfsphase). Der Link in Ziffer 14 zeigt auf die Kopie des Kantons Solothurn; offizielle DVS-Quelle noch zu ersetzen. Vor dem Verweis in Offerten prüfen lassen. | offene Aufgabe | `[Auftrag]` |
 | OP-013 | `seo-prompt.txt` (Auftrag der SEO-Phase) liegt nur lokal und ist nicht im Git. | Hinweis | `[Code]` `.gitignore` |
 | OP-015 | **Kapitel „Vorgehen“: Aussagen bestätigen.** „Rückfallebene“, „Zwischenstände“, „Workshop“ und „Befund auch ohne uns verwendbar“ sind Zusagen an Kunden (analog DEC-016) und müssen der gelebten Praxis entsprechen; sonst Text abschwächen. Optionaler Satz zur spezifikationsgetriebenen Arbeit mit AI bleibt bis zum Entscheid zu Todo.md Punkt 1 weggelassen. | offene Aufgabe | `[Auftrag]` |
+| OP-016 | ~~Leistungsseiten (CHG-004): Aussagen bestätigen~~ **erledigt** (08.12.2026): Angebot Exchange Server SE, Projektbeispiele und Aussagen sind bestätigt. | erledigt | `[Auftrag]` |

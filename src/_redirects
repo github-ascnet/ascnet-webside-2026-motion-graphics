@@ -1,0 +1,4 @@
+# Cloudflare Pages: Weiterleitungen (https://developers.cloudflare.com/pages/configuration/redirects/)
+
+# Startseite der früheren Website; stand im Oktober/November 2026 noch im Google-Index
+/Pages/default.aspx / 301

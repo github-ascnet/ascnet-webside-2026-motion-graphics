@@ -4,8 +4,8 @@ const { Compilation, sources } = require("webpack");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 // Statische Dateien, die die Seite per <script> bzw. fetch() lädt, sowie
-// SEO- und Hosting-Dateien (robots.txt, sitemap.xml, Cloudflare-Pages-_headers,
-// Favicon); sie werden unverändert aus src/ nach dist/ übernommen (Ordner rekursiv).
+// SEO- und Hosting-Dateien (robots.txt, sitemap.xml, Cloudflare-Pages-_headers
+// und -_redirects, Favicon); sie werden unverändert aus src/ nach dist/ übernommen (Ordner rekursiv).
 const STATIC_FILES = [
   "mapbox.js",
   "skills.js",
@@ -14,6 +14,7 @@ const STATIC_FILES = [
   "robots.txt",
   "sitemap.xml",
   "_headers",
+  "_redirects",
   "favicon.ico",
   "fonts.css",
   "fonts",

@@ -294,4 +294,17 @@ Umgesetzt am 15.10.2026 (zuvor hier empfohlen): verzögertes Laden der Karte, lo
 | vierteljährlich | Lighthouse-Audit (SEO, Performance), Rich-Results-Test | Chrome DevTools / Google |
 | bei Auffälligkeiten | Suchanfragen mit vielen Impressionen, aber niedriger CTR → Title/Description dieser Seite schärfen | Search Console |
 
+### Messung vom 07.12.2026 (Vergleichsbasis)
+
+Search-Console-Export, 14.10. bis 05.12.2026:
+
+| Kennzahl | Wert |
+|---|---|
+| Impressionen / Klicks | 121 / 3 (alle Klicks aus der Schweiz) |
+| Indexierte Seiten | 3 (Stand 04.12.2026) |
+| Suchanfragen zum Firmennamen («ascnet», «asc net») | 39 Impressionen, Position 4 bis 5 |
+| Suchanfragen zu Exchange oder Entra ID | keine ausgewiesen (47 Impressionen nennt Google nicht) |
+
+Nächste Auswertung: März 2027. Massnahmen: `docs/sdd/changes/CHG-004-leistungsseiten-exchange-entra.md`.
+
 Ziele zur Orientierung: alle 3 Seiten indexiert, keine Fehler in „Seiten“, Core Web Vitals im Bereich „Gut“, steigende Impressionen zu Suchbegriffen rund um Exchange, Entra ID, Active Directory, PowerShell und Power BI.
